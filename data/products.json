@@ -19,7 +19,7 @@
 {"id":"P018","name":"BG505 MD39.3 gp151 CD4KO mRNA","other":"","type":"mRNA","target":"Membrane-bound Env trimer, CD4 binding knocked out","check":"Partly checked","src":"NCT05217641","url":"https://clinicaltrials.gov/study/NCT05217641","dev":""},
 {"id":"P019","name":"BG505 MD39.3 gp151 mRNA","other":"","type":"mRNA","target":"Membrane-bound Env trimer, clade A","check":"Partly checked","src":"NCT05217641","url":"https://clinicaltrials.gov/study/NCT05217641","dev":""},
 {"id":"P020","name":"BG505 MD39.3 mRNA","other":"","type":"mRNA","target":"Env trimer, clade A","check":"Partly checked","src":"NCT05217641","url":"https://clinicaltrials.gov/study/NCT05217641","dev":""},
-{"id":"P021","name":"BNT168","other":"","type":"mRNA","target":"Not stated in the registry","check":"Checked","src":"NCT07698600","url":"https://clinicaltrials.gov/study/NCT07698600","dev":"BioNTech"},
+{"id":"P021","name":"BNT168","other":"","type":"mRNA","target":"Not stated in the registry","check":"","src":"NCT07698600","url":"https://clinicaltrials.gov/study/NCT07698600","dev":"BioNTech"},
 {"id":"P022","name":"CH505 TF mRNA-gp160","other":"","type":"mRNA","target":"CH505 Env; CD4 binding site (CH103 lineage)","check":"Partly checked","src":"PMID 42245034","url":"https://pubmed.ncbi.nlm.nih.gov/42245034/","dev":""},
 {"id":"P023","name":"CH505 w24 mRNA-gp160","other":"","type":"mRNA","target":"CH505 Env; CD4 binding site (CH103 lineage)","check":"Partly checked","src":"PMID 42245034","url":"https://pubmed.ncbi.nlm.nih.gov/42245034/","dev":""},
 {"id":"P024","name":"CH505M5 N197D mRNA-gp160","other":"","type":"mRNA","target":"CH505 Env; CD4 binding site (CH103 lineage)","check":"Partly checked","src":"PMID 42245034","url":"https://pubmed.ncbi.nlm.nih.gov/42245034/","dev":""},
@@ -54,10 +54,10 @@
 {"id":"P053","name":"MVA-Mosaic","other":"","type":"Viral vector","target":"Mosaic Env and Gag-Pol","check":"Checked","src":"NCT02315703","url":"https://clinicaltrials.gov/study/NCT02315703","dev":""},
 {"id":"P054","name":"MVA.HIVconsv","other":"","type":"Viral vector","target":"Conserved HIV regions","check":"Checked","src":"PMID 37821472","url":"https://pubmed.ncbi.nlm.nih.gov/37821472/","dev":"University of Oxford"},
 {"id":"P055","name":"MVA.HTI","other":"","type":"Viral vector","target":"HTI T-cell immunogen (HIV targets associated with viral control)","check":"Checked","src":"PMID 36302893","url":"https://pubmed.ncbi.nlm.nih.gov/36302893/","dev":"AELIX Therapeutics"},
-{"id":"P056","name":"MVA.tHIVconsv3","other":"","type":"Viral vector","target":"Conserved Gag and Pol regions","check":"Checked","src":"NCT03844386","url":"https://clinicaltrials.gov/study/NCT03844386","dev":"University of Oxford"},
-{"id":"P057","name":"MVA.tHIVconsv4","other":"","type":"Viral vector","target":"Conserved Gag and Pol regions","check":"Checked","src":"NCT03844386","url":"https://clinicaltrials.gov/study/NCT03844386","dev":"University of Oxford"},
+{"id":"P056","name":"MVA.tHIVconsv3","other":"","type":"Viral vector","target":"Conserved regions of HIV-1","check":"Checked","src":"NCT03844386","url":"https://clinicaltrials.gov/study/NCT03844386","dev":"University of Oxford"},
+{"id":"P057","name":"MVA.tHIVconsv4","other":"","type":"Viral vector","target":"Conserved regions of HIV-1","check":"Checked","src":"NCT03844386","url":"https://clinicaltrials.gov/study/NCT03844386","dev":"University of Oxford"},
 {"id":"P058","name":"MVA/HIV62B","other":"MVA62B","type":"Viral vector","target":"Clade B; produces virus-like particles with Env","check":"Checked","src":"PMID 24403557; PMID 34229888","url":"https://pubmed.ncbi.nlm.nih.gov/24403557/","dev":"GeoVax"},
-{"id":"P059","name":"VIR-1111","other":"","type":"Viral vector","target":"Human CMV vector; HIV insert not stated in the registry","check":"Checked","src":"NCT04725877","url":"https://clinicaltrials.gov/study/NCT04725877","dev":"Vir Biotechnology"},
+{"id":"P059","name":"VIR-1111","other":"","type":"Viral vector","target":"Human CMV vector; HIV insert not stated in the registry","check":"Partly checked","src":"NCT04725877","url":"https://clinicaltrials.gov/study/NCT04725877","dev":"Vir Biotechnology"},
 {"id":"P060","name":"VIR-1388","other":"","type":"Viral vector","target":"Human CMV vector","check":"Checked","src":"NCT05854381","url":"https://clinicaltrials.gov/study/NCT05854381","dev":""},
 {"id":"P061","name":"A244 gp120","other":"A244d11 gp120","type":"Env protein subunit","target":"gp120, CRF01_AE","check":"Checked","src":"NCT04658667","url":"https://clinicaltrials.gov/study/NCT04658667","dev":""},
 {"id":"P062","name":"AIDSVAX B/E","other":"","type":"Env protein subunit","target":"gp120, clade B and CRF01_AE","check":"Checked","src":"NCT04066881","url":"https://clinicaltrials.gov/study/NCT04066881","dev":""},
@@ -160,5 +160,6 @@
 {"id":"P159","name":"Sintilimab","other":"","type":"Partner agent","target":"Anti-PD-1","check":"Checked","src":"NCT07976449","url":"https://clinicaltrials.gov/study/NCT07976449","dev":""},
 {"id":"P160","name":"Vedolizumab","other":"Entyvio","type":"Partner agent","target":"Anti-alpha4beta7 integrin","check":"Checked","src":"DailyMed","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e94621c-1a95-4af9-98d1-52b9e6f1949c","dev":"Takeda"},
 {"id":"P161","name":"Vesatolimod","other":"GS-9620","type":"Partner agent","target":"TLR7 agonist","check":"Checked","src":"NCT04364035","url":"https://clinicaltrials.gov/study/NCT04364035","dev":"Gilead"},
-{"id":"P162","name":"Vorinostat","other":"","type":"Partner agent","target":"HDAC inhibitor","check":"Checked","src":"NCT02336074","url":"https://clinicaltrials.gov/study/NCT02336074","dev":"Merck Sharp & Dohme"}
+{"id":"P162","name":"Vorinostat","other":"","type":"Partner agent","target":"HDAC inhibitor","check":"Checked","src":"NCT02336074","url":"https://clinicaltrials.gov/study/NCT02336074","dev":"Merck Sharp & Dohme"},
+{"id":"P163","name":"Adjuplex","other":"","type":"Adjuvant","target":"Carbomer and lecithin","check":"Checked","src":"PMID 41626435","url":"https://pubmed.ncbi.nlm.nih.gov/41626435/","dev":""}
 ]
