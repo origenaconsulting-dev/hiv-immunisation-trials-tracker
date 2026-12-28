@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>HIV Immunisation Trials Tracker</title>
+<meta name="claude:search" content="A public tracker of HIV active and passive immunisation trials: vaccines and antibodies, preventive and therapeutic, from 2020 onwards. Readers search and filter a table of trials, open the details of each one, browse the products tested and download the list. White, sober layout with key figures, bar charts and a country map. Also called a vaccine and antibody dashboard, pipeline or registry overview.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141618);--ink:light-dark(#16191d,#eceef0);--mute:light-dark(#59616b,#a3abb4);--line:light-dark(#dde1e6,#33383e);--soft:light-dark(#f4f6f8,#1e2226);--link:light-dark(#1b5fb3,#7db8f7);--P:light-dark(#2a78d6,#338ced);--T:light-dark(#eb6834,#e76624);--B:light-dark(#4a3aa7,#9887ef);--land:light-dark(#e6e9ed,#2b3036);--m1:light-dark(#7dbdb7,#1f5c57);--m2:light-dark(#4aa39b,#33857e);--m3:light-dark(#1f7a73,#5cb3aa);--m4:light-dark(#0c4a45,#a8e0d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{border-top:6px solid var(--P);padding-block:28px 0}
+h1{font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}h3{font-size:16px;margin:0 0 10px}
+.sub{font-size:20px;line-height:1.35}
+p{max-width:70ch;margin:0 0 12px}a{color:var(--link)}.m{color:var(--mute)}.s{font-size:14px}
+button,select,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-top:18px;overflow-x:auto}
+nav a{flex:none;padding:11px 14px;color:var(--mute);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--P)}
+[hidden]{display:none!important}#ft{display:none}.aim,td[data-l=Phase]{white-space:nowrap}
+main{padding-block:24px 56px}section[hidden]{display:none}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.seg button{border:0;background:none;min-height:44px;padding:8px 16px;border-right:1px solid var(--line)}.seg button:last-child{border:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.segs{display:flex;flex-wrap:wrap;gap:0 14px}.ex{font-size:15px;color:var(--mute);margin-bottom:18px}.ex b{color:var(--ink);font-weight:600}
+.fil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fil label{font-size:13px;color:var(--mute);display:grid;gap:3px}.fil .q{grid-column:span 2}
+.fil input,.fil select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;color:var(--ink)}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:8px 14px}.btn:hover{background:var(--soft)}
+.fig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:26px}
+.fig div{padding:14px 14px 12px 0}.fig b{display:block;font-size:36px;line-height:1.1;font-weight:700}.fig span{font-size:14px;color:var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin-bottom:14px}.key i,.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.P{background:var(--P)}.T{background:var(--T)}.B{background:var(--B)}
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;margin-bottom:38px}
+.wide{grid-column:1/-1}.mp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 32px}#map{display:block;width:100%;height:auto}#map path,#map circle{fill:var(--land);stroke:var(--bg);stroke-width:.6}#map [data-k]{cursor:pointer}#map .b1{fill:var(--m1)}#map .b2{fill:var(--m2)}#map .b3{fill:var(--m3)}#map .b4{fill:var(--m4)}#map [data-k]:hover{stroke:var(--ink);stroke-width:1.2}#map .on{stroke:var(--ink);stroke-width:2.2}#mk{margin:10px 0 0}#cmore{margin-top:10px}
+.yr{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;height:210px}
+.yr button{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px}
+.yr .st{display:flex;flex-direction:column;gap:2px;width:min(100%,34px);justify-content:flex-end}.yr .st i{display:block}.yr .st i:first-child{border-radius:4px 4px 0 0}
+.yr .lb{height:36px;padding-top:5px;line-height:1.15;color:var(--mute);border-top:1px solid var(--line);width:calc(100% + 6px)}
+.hb button{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;width:100%;border:0;background:none;padding:4px 0;text-align:left;font-size:14px;min-height:30px}
+.hb .st{display:flex;gap:2px}.hb .st i{height:16px}.hb .st i:last-child{border-radius:0 4px 4px 0}.hb b{font-weight:600}
+.hb button:hover,.yr button:hover{background:var(--soft)}.hb button[aria-pressed=true],.yr button[aria-pressed=true]{outline:2px solid var(--ink);border-radius:4px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:6px;max-width:240px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;vertical-align:bottom}
+th button{border:0;background:none;padding:6px 0;font-weight:600;color:inherit;text-align:left}
+td{border-bottom:1px solid var(--line);padding:11px 12px 11px 0;vertical-align:top}
+.op{border:0;background:none;padding:0;text-align:left;font-weight:650;color:var(--link);min-height:26px}.op::before{content:"+";display:inline-block;width:1em;font-weight:700}.op[aria-expanded=true]::before{content:"\2212"}
+.ti{display:block;font-size:14px;color:var(--mute);padding-left:1.1em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aim{white-space:nowrap}
+.d td{background:var(--soft);padding:18px}.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}.g dl{margin:0}dt{font-size:13px;color:var(--mute)}dd{margin:0 0 9px;overflow-wrap:anywhere}
+.note{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--bg);margin-top:12px;font-size:15px}
+.more{margin-top:16px}.ab h2{margin-top:28px}.ab li{margin-bottom:6px;max-width:70ch}
+footer{border-top:1px solid var(--line);padding-block:18px 36px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr)}.fil{grid-template-columns:repeat(2,minmax(0,1fr))}.ch,.mp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.fig{grid-template-columns:repeat(6,minmax(0,1fr))}.fig div{grid-column:span 2}.fig div:nth-child(n+4){grid-column:span 3;padding-top:0}.fig b{font-size:29px}
+#ft{display:block;margin-bottom:12px;width:100%}#ft[aria-expanded=false]~#fil label:not(.q){display:none}.segs{display:block}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.seg button{padding:8px 3px;font-size:13px;line-height:1.35}.seg b{display:block;font-size:15px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7em}.stack td::before{content:attr(data-l);float:left;width:6.6em;margin-left:-7em;color:var(--mute);font-size:13px;line-height:24px}.stack td:first-child{padding-left:0}.stack td:first-child::before{display:none}.stack td:empty{display:none}.stack .d{padding:0}.stack .d td{padding:14px}.hb button{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2.2em}}
+@media print{nav,.fil,.act,.seg,.more{display:none}}
+</style></head><body>
+<header><div class="w"><h1>HIV Immunisation Trials Tracker</h1>
+<p class="sub">Active and passive immunisation: vaccines and antibodies in clinical trials</p>
+<p>Trials that started in 2020 or later, or were still running in 2020.</p>
+<p class="m s">Last update: <span id="upd">loading</span>. Updated every month.</p>
+<nav aria-label="Sections"><a href="#trials">Trials</a><a href="#products">Products</a><a href="#updates">What changed</a><a href="#about">About</a></nav></div></header>
+<main class="w">
+<section id="s-trials">
+<div class="segs"><div class="seg" id="cls" role="group" aria-label="Type of immunisation"></div><div class="seg" id="aim" role="group" aria-label="Aim of the trial"></div></div>
+<p class="ex"><b>Active immunisation:</b> a vaccine trains the body to make its own defences.<br><b>Passive immunisation:</b> ready-made antibodies are given directly.</p>
+<button class="btn" id="ft" type="button" aria-expanded="false" aria-controls="fil">Show filters</button>
+<div class="fil" id="fil"></div>
+<div class="act"><button class="btn" id="reset" type="button">Clear filters</button><button class="btn" id="csv" type="button">Download list</button><button class="btn" id="link" type="button">Copy link to this view</button><span class="m s" id="msg" role="status"></span></div>
+<div class="fig" id="fig" aria-live="polite"></div>
+<div class="key"><span><i class="P"></i>Preventive</span><span><i class="T"></i>Therapeutic</span><span><i class="B"></i>Both</span><span class="m">Select a bar or a country to filter.</span></div>
+<div class="ch"><div><h3>Trials by start year</h3><div class="yr" id="c-year"></div></div><div><h3>Trials by approach</h3><div class="hb" id="c-appr"></div><p class="m s" style="margin-top:6px">A trial that combines approaches counts once in each.</p></div>
+<div><h3>Trials by phase</h3><div class="hb" id="c-phase"></div></div><div><h3>Trials by status</h3><div class="hb" id="c-stat"></div></div>
+<div class="wide"><h3>Trials by country</h3><div class="mp"><div><svg id="map" viewBox="0 0 1000 462" role="img" aria-label="World map of trials by country. The list beside it gives the same numbers."></svg>
+<div class="key" id="mk"><span><i style="background:var(--land)"></i>None</span><span><i style="background:var(--m1)"></i>1</span><span><i style="background:var(--m2)"></i>2 to 5</span><span><i style="background:var(--m3)"></i>6 to 20</span><span><i style="background:var(--m4)"></i>More than 20</span></div></div>
+<div><div class="hb" id="c-country"></div><button class="btn" id="cmore" type="button"></button></div></div>
+<p class="m s" style="margin:10px 0 0"><span id="nocty"></span>A trial in several countries counts once in each. The map shows countries, not trial sites. Borders and names come from a public map (Natural Earth) and the trial registries. They do not express any opinion on the legal status of a territory.</p></div></div>
+<h2 id="cnt">Trials</h2><p class="m s">Select a trial to see its design, products, results and sources.</p>
+<table class="stack"><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table>
+<button class="btn more" id="more" type="button">Show more trials</button>
+</section>
+<section id="s-products" hidden><h2>Products tested</h2><p>Vaccines, antibodies, adjuvants and partner drugs given in the trials.</p>
+<div class="fil"><label class="q">Search products<input id="pq" type="search" placeholder="Name, target or developer"></label><label class="q">Product type<select id="pt"></select></label></div>
+<p class="m s" id="pcnt"></p><table class="stack"><thead><tr><th style="width:24%">Product</th><th>Type</th><th style="width:28%">Antigen or target</th><th>Source for target</th><th>Developer or label holder</th><th>Trials</th></tr></thead><tbody id="pb"></tbody></table></section>
+<section id="s-updates" hidden><h2>What changed</h2><div id="ch"></div></section>
+<section id="s-about" class="ab" hidden>
+<h2 style="margin-top:0">What this tracker covers</h2><p>Clinical trials of active and passive immunisation against HIV. The page opens on preventive trials. Therapeutic trials, which aim to treat or control HIV, are one click away. A trial is included if it started in 2020 or later, or if its registry end date is in 2020 or later.</p>
+<ul><li><b>Active immunisation</b> means trials that give a vaccine. It includes trials that combine a vaccine with an antibody or another active drug.</li><li><b>Passive immunisation</b> means trials that give HIV antibodies without a vaccine. In the strict sense, passive immunisation is given to protect people. This tracker also lists antibodies tested for other purposes. The purpose of each trial is shown: prevention, cure or control without antiretroviral therapy (ART), HIV treatment only, or early safety and antiviral activity.</li></ul>
+<h2>Sources</h2><ul><li>Trial status and design: <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> first, then the <a href="https://trialsearch.who.int/">WHO International Clinical Trials Registry Platform (ICTRP)</a>, the <a href="https://www.clinicaltrialsregister.eu/">EU Clinical Trials Register</a> and the <a href="https://euclinicaltrials.eu/">EU Clinical Trials Information System (CTIS)</a>.</li><li>Products: trial registries, <a href="https://lapal.ch/">LAPaL</a>, <a href="https://dailymed.nlm.nih.gov/">DailyMed</a> and published papers.</li><li>Results: ClinicalTrials.gov, <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, conferences and, where stated, sponsor press releases. Press releases are not independent sources.</li></ul>
+<h2>Method</h2><ul><li>When registries disagree, the most recent information is shown. The trial details list what each source says.</li><li>Immunisation type, approach, product type and antibody purpose are classified by the authors from the registry records.</li><li>"None found" means that no results were found in the sources searched. It does not prove that none exist.</li><li>"Paper linked" means that ClinicalTrials.gov links a paper to the trial. The paper may not report its main results.</li><li>For products, the source shown supports the target. "Partly" means that it supports only part of it. "Not verified" means that no source was found. "Not found" means that no developer was found in the sources used.</li></ul>
+<h2>Limits</h2><p>Registries depend on what sponsors report, and some records are out of date. A trial registered only outside ClinicalTrials.gov under unusual terms could be missing. This page is for information. It is not medical advice.</p>
+<h2>Corrections</h2><p>If you see an error or a missing trial, please write to <a href="mailto:info@origenaconsulting.fr">info@origenaconsulting.fr</a>. Please give the registry number of the trial.</p>
+<h2>WHO data</h2><p>Some records come from the WHO ICTRP, processed on <span id="who"></span>. WHO is not responsible for how the data are used or presented here.</p></section>
+</main><footer><div class="w">Sources: ClinicalTrials.gov, WHO ICTRP, EU registers, LAPaL, DailyMed and PubMed. See About for the method and limits.</div></footer>
+<div id="tip" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MO='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const dt=s=>{const m=/^(\d{4})(?:-(\d\d))?(?:-(\d\d))?/.exec(s||'');return m?[m[3]&&+m[3],m[2]&&MO[m[2]-1],m[1]].filter(Boolean).join(' '):'Not stated'};
+const url=u=>/^https:\/\//.test(u)?esc(u):'#';
+const rich=s=>esc(s).replace(/https:\/\/[^\s]+/g,u=>`<a href="${u}">Source</a>`).replace(/PMID (\d+)/g,'<a href="https://pubmed.ncbi.nlm.nih.gov/$1/">PMID $1</a>');
+const SG=s=>/^(Not yet|Pending)/.test(s)?'Not yet recruiting':/^(Recruiting|Enrolling)/.test(s)?'Recruiting':/^(Active|Ongoing)/.test(s)?'Active, not recruiting':/^(Completed|Ended)/.test(s)?'Completed or ended':/^(Term|With|Susp)/.test(s)?'Stopped or suspended':'Unknown or other';
+const RG=r=>/^Yes/.test(r)?'Results available':/^(Pub|Parent)/.test(r)?'Paper linked':'None found';
+const ORD={stat:['Not yet recruiting','Recruiting','Active, not recruiting','Completed or ended','Stopped or suspended','Unknown or other'],phase:['Early phase 1','Phase 1','Phase 1/2','Phase 2','Phase 2/3','Phase 3','Not applicable'],aim:['Preventive','Therapeutic','Both'],res:['Results available','Paper linked','None found'],purpose:['Prevention','Prevention (tested in people with HIV)','Cure or control without ART','HIV treatment only','Early safety or antiviral activity']};
+const LAB={aim:'Aim',appr:'Approach',product:'Product',phase:'Phase',stat:'Status',country:'Country',year:'Start year',res:'Results',purpose:'Antibody purpose'};
+const TY={'Vaccine':'Active (vaccine)','Vaccine combination':'Active (vaccine with other products)','Antibody only':'Passive (antibody)'},SEL=Object.keys(LAB).filter(k=>k!=='aim');
+const D0={cls:'all',q:'',aim:'Preventive',appr:'',product:'',phase:'',stat:'',country:'',year:'',res:'',purpose:''};
+let F={...D0},T=[],PR=[],META={},PM={},MAP=[],lim=25,call=false,open=new Set,sort=['start',-1];
+const get=(t,k)=>k==='appr'?t.appr:k==='country'?t.countries:k==='product'?t.pnames:[t[k]];
+const pass=(t,skip)=>{if(F.cls==='vaccine'&&t.ab||F.cls==='antibody'&&!t.ab)return false;
+ for(const k in LAB)if(k!==skip&&F[k]&&!get(t,k).includes(F[k]))return false;
+ return !F.q||F.q.toLowerCase().split(/\s+/).every(w=>t.hay.includes(w))};
+const vals=k=>{const s=new Set(T.flatMap(t=>get(t,k)).filter(Boolean));return ORD[k]?ORD[k].filter(x=>s.has(x)):[...s].sort((a,b)=>k==='year'?(a[0]==='B'?-1:b[0]==='B'?1:a<b?-1:1):a.localeCompare(b))};
+const N=(l,a)=>l.filter(t=>t.aim===a).length;
+const seg=l=>[['Preventive','P'],['Therapeutic','T'],['Both','B']].map(([a,c])=>[N(l,a),c,a]).filter(x=>x[0]);
+const tipOf=(n,l)=>`${n}: ${l.length} trial${l.length===1?'':'s'}`+(l.length?' ('+seg(l).map(x=>x[0]+' '+x[2].toLowerCase()).join(', ')+')':'');
+function chart(id,k){const base=T.filter(t=>pass(t,k));let rows=vals(k).map(v=>[v,base.filter(t=>get(t,k).includes(v))]).filter(r=>r[1].length||k==='year'),mx=Math.max(1,...rows.map(r=>r[1].length));
+ if(k==='appr'||k==='country')rows.sort((a,b)=>b[1].length-a[1].length);if(k==='country'){world(rows,base);$('cmore').hidden=rows.length<=10;$('cmore').textContent=call?'Show the first 10':`Show all ${rows.length} countries`;if(!call){const i=rows.findIndex(r=>r[0]===F.country);rows=rows.filter((_,j)=>j<10||j===i)}}
+ $(id).innerHTML=rows.map(([v,l])=>{const at=`type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${F[k]===v}" data-tip="${esc(tipOf(v,l))}" aria-label="${esc(tipOf(v,l))}"`;
+ return k==='year'?`<button ${at}><span>${l.length}</span><span class="st">${seg(l).reverse().map(x=>`<i class="${x[1]}" style="height:${x[0]/mx*140}px"></i>`).join('')}</span><span class="lb">${esc(v)}</span></button>`
+ :`<button ${at}><span>${esc(v)}</span><span class="st">${seg(l).map(x=>`<i class="${x[1]}" style="width:${x[0]/mx*100}%"></i>`).join('')}</span><b>${l.length}</b></button>`}).join('')||'<p class="m">No trials match.</p>'}
+function world(rows,base){const R=Object.fromEntries(rows),no=base.filter(t=>!t.countries.length).length;
+ $('nocty').textContent=no?`${no} trial${no===1?' does':'s do'} not list a country. `:'';
+ $('map').innerHTML=[...MAP].sort((a,b)=>(a[0]===F.country)-(b[0]===F.country)).map(([n,d,c])=>{const l=R[n],z=l?l.length:0,at=z?`data-k="country" data-v="${esc(n)}" data-tip="${esc(tipOf(n,l))}" class="b${z>20?4:z>5?3:z>1?2:1}${F.country===n?' on':''}"`:`data-tip="${esc(n)}: no trials"`;return c?(z?`<circle cx="${c[0]}" cy="${c[1]}" r="5" ${at}/>`:''):`<path d="${d}" ${at}/>`}).join('')}
+const COL=[['name','Trial','34%'],['aim','Aim'],['prod','Products','20%'],['phase','Phase'],['status','Status'],['cty','Countries'],['start','Start'],['resg','Results']];
+const list=()=>{const [k,d]=sort;return T.filter(t=>pass(t)).sort((a,b)=>{const x=a[k]||'',y=b[k]||'';return !x-!y||d*String(x).localeCompare(String(y),'en',{numeric:true})})};
+const st=s=>s.replace(/ \((WHO ICTRP|CTIS|EU register) term\)/,'');
+function det(t){const row=(a,b)=>b?`<dt>${a}</dt><dd>${b}</dd>`:'';const R={};t.products.forEach(([p,r])=>(R[r]??=[]).push(PM[p]?.name||p));
+ return `<tr class="d"><td colspan="8"><p><b>${esc(t.title)}</b></p><div class="g"><dl>${row('Registry ID',esc(t.id)+(t.other?'; '+esc(t.other):''))}${row('Type',esc(TY[t.cls])+(t.purpose?'. Purpose: '+esc(t.purpose):''))}${row('Status in the registry',esc(t.status))}${row('Participants',t.n!=null&&t.n!==''?esc(t.n)+(t.nt?' ('+esc(t.nt.toLowerCase())+')':''):'Not stated')}${row('Population',esc(t.pop))}</dl>
+ <dl>${row('Sponsor',esc(t.sponsor))}${row('Collaborators',esc(t.collab))}${row('Countries',esc(t.countries.join(', '))||'Not listed')}${row('Start',dt(t.start))}${row('Primary completion',t.pcd&&dt(t.pcd))}${row('Completion',t.end&&dt(t.end))}</dl>
+ <dl>${Object.entries(R).map(([r,p])=>row(esc(r==='Other'?'Partner drug':r),p.map(esc).join('<br>'))).join('')}</dl></div>
+ <div class="note"><b>Results:</b> ${esc(t.res.replace(/^Yes: (.)/,(_,c)=>c.toUpperCase()).replace('Announced, conference','Announced at a conference'))}.${t.resx?' '+rich(t.resx):''}</div>${t.conf?`<div class="note"><b>Where sources disagree:</b> ${rich(t.conf)}</div>`:''}
+ <p style="margin:12px 0 0"><a href="${url(t.url)}">Open the registry record</a> <span class="m s">Record last updated: ${/^\d/.test(t.upd)?dt(t.upd):'not stated'}</span></p></td></tr>`}
+function table(){const l=list();$('cnt').textContent=l.length+(l.length===1?' trial':' trials');
+ $('th').innerHTML=COL.map(([k,n,w])=>`<th${w?` style="width:${w}"`:''} aria-sort="${sort[0]===k?(sort[1]>0?'ascending':'descending'):'none'}"><button type="button" data-s="${k}">${n}${sort[0]===k?(sort[1]>0?' ↑':' ↓'):''}</button></th>`).join('');
+ $('tb').innerHTML=l.slice(0,lim).map(t=>{const c=t.countries,p=t.main;return `<tr><td><button class="op" type="button" data-o="${esc(t.id)}" aria-expanded="${open.has(t.id)}">${esc(t.name)}</button><span class="ti">${esc(t.title)}</span></td><td data-l="Aim" class="aim"><i class="dot ${t.aim[0]}"></i>${esc(t.aim)}</td><td data-l="Products">${esc(p.slice(0,3).join(', '))}${p.length>3?` <span class="m">and ${p.length-3} more</span>`:''}</td><td data-l="Phase">${esc(t.phase)}</td><td data-l="Status">${esc(st(t.status))}</td><td data-l="Countries">${esc(c.slice(0,2).join(', '))||'Not listed'}${c.length>2?` <span class="m">and ${c.length-2} more</span>`:''}</td><td data-l="Start">${t.start?dt(t.start.slice(0,7)):'Not stated'}</td><td data-l="Results">${esc(t.resg)}</td></tr>`+(open.has(t.id)?det(t):'')}).join('')||'<tr><td colspan="8">No trials match these filters. Clear one or more filters to see trials.</td></tr>';
+ $('more').hidden=l.length<=lim;$('more').textContent=`Show more trials (${l.length-lim} left)`}
+function draw(){const l=T.filter(t=>pass(t));
+ const sg=(id,o,key,ok)=>$(id).innerHTML=o.map(([k,n])=>`<button type="button" data-c="${k}" aria-pressed="${F[key]===k}">${n} <b>${T.filter(t=>ok(t,k)).length}</b></button>`).join(''),isC=(t,k)=>k==='all'||t.ab===(k==='antibody'),isA=(t,k)=>!k||t.aim===k;
+ sg('cls',[['vaccine','Active (vaccines)'],['antibody','Passive (antibodies)'],['all','All']],'cls',(t,k)=>isC(t,k)&&isA(t,F.aim));
+ sg('aim',[['Preventive','Preventive'],['Therapeutic','Therapeutic'],['Both','Both'],['','All aims']],'aim',(t,k)=>isA(t,k)&&isC(t,F.cls));
+ $('fig').innerHTML=[[l.length,'Trials'],[l.filter(t=>!t.ab).length,'Active (vaccines)'],[l.filter(t=>t.ab).length,'Passive (antibodies)'],[l.filter(t=>t.stat==='Recruiting').length,'Recruiting'],[l.filter(t=>t.resg==='Results available').length,'With results']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+ for(const k of SEL)$('f-'+k).value=F[k];if($('f-q').value!==F.q)$('f-q').value=F.q;$('f-purpose').parentElement.hidden=F.cls==='vaccine';
+ chart('c-year','year');chart('c-appr','appr');chart('c-phase','phase');chart('c-stat','stat');chart('c-country','country');table()}
+const enc=o=>[...new TextEncoder().encode(JSON.stringify(o))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const dec=h=>JSON.parse(new TextDecoder().decode(new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)))));
+const save=()=>{const d={};for(const k in F)if(F[k]!==D0[k])d[k]=F[k];history.replaceState(null,'','#'+(Object.keys(d).length?'f-'+enc(d):'trials'))};
+const set=(k,v)=>{F[k]=v;if(k==='cls'&&v==='vaccine')F.purpose='';lim=25;$('msg').textContent='';draw();save()};
+function route(){let h=location.hash.slice(1);if(h.startsWith('f-')){try{const d=dec(h.slice(2));F={...D0};for(const k in D0)if(typeof d[k]==='string')F[k]=d[k]}catch{F={...D0}}h='trials';draw()}
+ if(!['trials','products','updates','about'].includes(h))h='trials';
+ for(const x of['trials','products','updates','about'])$('s-'+x).hidden=x!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
+function products(){const q=$('pq').value.toLowerCase(),y=$('pt').value,l=PR.filter(p=>(!y||p.type===y)&&(p.name+' '+p.other+' '+p.target+' '+p.dev).toLowerCase().includes(q));$('pcnt').textContent=l.length+' products';
+ $('pb').innerHTML=l.map(p=>`<tr><td><b>${esc(p.name)}</b>${p.other?`<span class="m s" style="display:block">${esc(p.other)}</span>`:''}</td><td data-l="Type">${esc(p.type)}</td><td data-l="Target">${esc(p.target)}</td><td data-l="Source">${p.check==='Not verified'?'<span class="m">Not verified</span>':p.src?`<a href="${url(p.url)}">${esc(p.src.split('; ')[0])}</a>${p.src.includes('; ')?'; '+esc(p.src.split('; ').slice(1).join('; ')):''}${p.check==='Partly checked'?' <span class="m">(partly)</span>':''}`:''}</td><td data-l="Developer">${esc(p.dev)||'<span class="m">Not found</span>'}</td><td data-l="Trials"><button class="btn" type="button" data-p="${esc(p.name)}" aria-label="Show trials of ${esc(p.name)}">${p.n}</button></td></tr>`).join('')||'<tr><td colspan="6">No products match.</td></tr>'}
+function updates(){const m=META.updated.slice(0,7),l=T.filter(t=>t.upd.startsWith(m)&&/^\d{4}-\d\d-\d\d$/.test(t.upd)).sort((a,b)=>a.upd<b.upd?1:-1);
+ $('ch').innerHTML=(META.changes.length?'<ul>'+META.changes.map(c=>`<li>${esc(c)}</li>`).join('')+'</ul>':`<p>This is the first edition, checked on ${dt(META.updated)}. From the next edition, this page will list new trials, status changes and new results.</p>`)+
+ `<h3 style="margin-top:22px">Registry records updated in ${dt(m)}</h3><p class="m s">The registry shows that the record was updated. It does not say here what changed.</p><table class="stack"><thead><tr><th>Trial</th><th>Aim</th><th>Status</th><th>Record updated</th></tr></thead><tbody>${l.map(t=>`<tr><td><a href="${url(t.url)}"><b>${esc(t.name)}</b></a><span class="ti" style="padding:0">${esc(t.title)}</span></td><td data-l="Aim" class="aim"><i class="dot ${t.aim[0]}"></i>${esc(t.aim)}</td><td data-l="Status">${esc(st(t.status))}</td><td data-l="Updated">${dt(t.upd)}</td></tr>`).join('')}</tbody></table>`}
+async function csv(){const H=['Registry ID','Other IDs','Name','Title','Immunisation type','Aim','Antibody purpose','Products','Phase','Status','Countries','Sponsor','Participants','Start','Completion','Results','Results source','Where sources disagree','Registry link','Record updated'];
+ const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const data='\ufeff'+[H,...list().map(t=>[t.id,t.other,t.name,t.title,TY[t.cls],t.aim,t.purpose,t.products.map(p=>PM[p[0]]?.name).join('; '),t.phase,t.status,t.countries.join('; '),t.sponsor,t.n,t.start,t.end,t.res.replace(/^Yes: (.)/,(_,c)=>c.toUpperCase()),t.resx,t.conf,t.url,t.upd])].map(r=>r.map(c).join(',')).join('\r\n'),filename=`hiv-immunisation-trials-${META.updated}.csv`;
+ try{if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename,data})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/csv'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}$('msg').textContent='List prepared. It opens in Excel.'}catch{$('msg').textContent='The download was not completed.'}}
+async function start(){try{[T,PR,META,MAP]=await Promise.all(['trials','products','meta','map'].map(f=>fetch(`data/${f}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()})))}catch{$('upd').textContent='not available';$('fig').innerHTML='<p style="grid-column:1/-1;padding:16px 0">The trial data could not be loaded. Please reload the page.</p>';return}
+ PM=Object.fromEntries(PR.map(p=>[p.id,p]));PR.forEach(p=>p.n=0);
+ T.forEach(t=>{t.ab=t.cls==='Antibody only';t.stat=SG(t.status);t.resg=RG(t.res);t.year=!t.start?'':t.start<'2020'?'Before 2020':t.start.slice(0,4);t.cty=t.countries.join(', ');const ids=[...new Set(t.products.map(p=>p[0]))];ids.forEach(i=>PM[i].n++);
+ t.pnames=ids.map(i=>PM[i].name);t.main=ids.filter(i=>!['Adjuvant','Partner agent'].includes(PM[i].type)).map(i=>PM[i].name);t.prod=t.main.join(', ');t.hay=[t.id,t.other,t.name,t.title,t.sponsor,t.collab,t.cty,...ids.flatMap(i=>[PM[i].name,PM[i].other])].join(' ').toLowerCase()});
+ $('upd').textContent=$('who').textContent=dt(META.updated);
+ $('fil').innerHTML='<label class="q">Search<input id="f-q" type="search" placeholder="Trial, product, sponsor or registry number"></label>'+SEL.map(k=>[k,LAB[k]]).map(([k,n])=>`<label>${n}<select id="f-${k}" data-f="${k}"><option value="">All</option>${vals(k).map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('');
+ $('pt').innerHTML='<option value="">All</option>'+[...new Set(PR.map(p=>p.type))].map(x=>`<option>${esc(x)}</option>`).join('');
+ draw();products();updates();route();
+ $('f-q').addEventListener('input',e=>set('q',e.target.value));$('fil').addEventListener('change',e=>e.target.dataset.f&&set(e.target.dataset.f,e.target.value))}
+$('cls').addEventListener('click',e=>{const b=e.target.closest('button');b&&set('cls',b.dataset.c)});
+$('aim').addEventListener('click',e=>{const b=e.target.closest('button');b&&set('aim',b.dataset.c)});
+$('cmore').addEventListener('click',()=>{call=!call;chart('c-country','country')});
+document.querySelector('.ch').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){const{k,v}=b.dataset;$('tip').hidden=true;set(k,F[k]===v?'':v)}});
+const tip=e=>{const b=e.target.closest?.('[data-tip]'),x=$('tip');if(!b||e.pointerType==='touch'){x.hidden=true;return}x.textContent=b.dataset.tip;x.hidden=false;x.style.left=Math.min(e.clientX+14,innerWidth-x.offsetWidth-8)+'px';x.style.top=e.clientY+16+'px'};
+document.addEventListener('pointermove',tip);
+$('th').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.s;if(k){sort=[k,sort[0]===k?-sort[1]:1];table()}});
+$('tb').addEventListener('click',e=>{const o=e.target.closest('[data-o]')?.dataset.o;if(o){open.has(o)?open.delete(o):open.add(o);table();document.querySelector(`[data-o="${CSS.escape(o)}"]`)?.focus()}});
+$('more').addEventListener('click',()=>{lim+=25;table()});$('reset').addEventListener('click',()=>{F={...D0,cls:F.cls,aim:F.aim};lim=25;draw();save()});
+$('csv').addEventListener('click',csv);
+$('link').addEventListener('click',async()=>{save();if(window.claude?.use){$('msg').textContent='This works once the page is on its public address.';return}try{await navigator.clipboard.writeText(location.href);$('msg').textContent='Link copied.'}catch{$('msg').textContent='Copy the address from your browser bar.'}});
+$('ft').addEventListener('click',()=>{const b=$('ft'),o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!o);b.textContent=o?'Show filters':'Hide filters'});
+$('pq').addEventListener('input',products);$('pt').addEventListener('change',products);
+$('pb').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p){F={...D0,aim:'',product:p};lim=25;draw();save();route();$('cnt').scrollIntoView()}});
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});start();
+}
+</script></body></html>
