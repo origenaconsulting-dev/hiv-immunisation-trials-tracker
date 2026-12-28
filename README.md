@@ -2,7 +2,7 @@
 
 Active and passive immunisation: vaccines and antibodies in clinical trials.
 
-**Status: private test version. Not for public use yet.**
+Created by Roger Tatoud, [Origena Consulting](https://origenaconsulting.fr). Corrections: info@origenaconsulting.fr
 
 The tracker lists HIV vaccine and antibody trials that started in 2020 or later, or were still running in 2020. It is planned to be updated every month.
 
@@ -29,3 +29,11 @@ Then open http://localhost:8000.
 - Country outlines: Natural Earth (public domain), through the `world-atlas` package.
 
 WHO is not responsible for how its data are used or presented here. The page is for information. It is not medical advice.
+
+## Terms of use
+
+This tracker is free to consult for information, research and education. It may not be sold, or used in a commercial product or service, without prior written permission from Roger Tatoud.
+
+The trial data come from public registries, which have their own terms of use. Anyone who reuses the data must follow those terms. In particular, WHO does not allow commercial or promotional use of data from its trials platform.
+
+The information is provided as it is, without any guarantee that it is complete or up to date.
