@@ -1,5 +1,8 @@
 {
  "updated": "2026-12-28",
  "edition": 1,
- "changes": []
+ "changes": [
+  "HVTN 808: the planned start moved from 14 December 2026 to 23 March 2027, and the planned completion from 31 August 2027 to 22 September 2028.",
+  "AAAS1239: the phase 1 results are published in Nature Medicine (PMID 42414619)."
+ ]
 }
