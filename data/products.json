@@ -6,7 +6,7 @@
 {"id":"P005","name":"DNA.HTI","other":"","type":"DNA","target":"HTI T-cell immunogen (HIV targets associated with viral control)","check":"Checked","src":"PMID 36302893","url":"https://pubmed.ncbi.nlm.nih.gov/36302893/","dev":""},
 {"id":"P006","name":"DREP-HIV-PT1","other":"","type":"DNA","target":"96ZM651 gp140 Env (alphavirus-based DNA replicon)","check":"Checked","src":"NCT04844775","url":"https://clinicaltrials.gov/study/NCT04844775","dev":""},
 {"id":"P007","name":"Env-C plasmid DNA","other":"","type":"DNA","target":"Env (named Env-C in the registry; clade not stated)","check":"Checked","src":"NCT04826094","url":"https://clinicaltrials.gov/study/NCT04826094","dev":""},
-{"id":"P008","name":"GEO-D02 DNA","other":"","type":"DNA","target":"Clade B HIV proteins","check":"Not verified","src":"","url":"","dev":""},
+{"id":"P008","name":"GEO-D02 DNA","other":"","type":"DNA","target":"Probably pGA2/JS7 (expert view, no published source found)","check":"Not verified","src":"","url":"","dev":""},
 {"id":"P009","name":"HIVIS DNA","other":"","type":"DNA","target":"Multi-clade, multigene HIV DNA","check":"Checked","src":"PMID 32411138","url":"https://pubmed.ncbi.nlm.nih.gov/32411138/","dev":""},
 {"id":"P010","name":"ICVAX","other":"","type":"DNA","target":"PD-1-enhanced HIV DNA vaccine","check":"Checked","src":"NCT06253533","url":"https://clinicaltrials.gov/study/NCT06253533","dev":"Immuno Cure"},
 {"id":"P011","name":"INO-6145","other":"","type":"DNA","target":"Consensus Gag and Pol","check":"Checked","src":"NCT03606213","url":"https://clinicaltrials.gov/study/NCT03606213","dev":""},
