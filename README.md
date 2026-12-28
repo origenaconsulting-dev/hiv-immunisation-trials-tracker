@@ -9,6 +9,7 @@ The tracker lists HIV vaccine and antibody trials that started in 2020 or later,
 ## Files
 
 - `index.html`: the page. It needs no build step and no outside libraries.
+- `logo.svg`: the logo of Origena Consulting, shown in the footer.
 - `data/trials.json`: the trials.
 - `data/products.json`: the products tested.
 - `data/meta.json`: the update date and the list of changes.
