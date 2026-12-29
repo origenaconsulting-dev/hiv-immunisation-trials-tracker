@@ -2,6 +2,8 @@
 
 Active and passive immunisation: vaccines and antibodies in clinical trials.
 
+Public page: https://app.origenaconsulting.fr/
+
 Created by Roger Tatoud, [Origena Consulting](https://origenaconsulting.fr). Corrections: info@origenaconsulting.fr
 
 The tracker lists HIV vaccine and antibody trials that started in 2020 or later, or were still running in 2020. It is planned to be updated every month.
@@ -12,7 +14,8 @@ The tracker lists HIV vaccine and antibody trials that started in 2020 or later,
 - `logo.svg`: the logo of Origena Consulting, shown in the footer.
 - `data/trials.json`: the trials.
 - `data/products.json`: the products tested.
-- `data/meta.json`: the update date and the list of changes.
+- `CNAME`: the public address, used by GitHub Pages.
+- `data/meta.json`: the update date, the date of the last registry check and the list of changes.
 - `data/map.json`: the country outlines.
 
 ## View it on your computer
