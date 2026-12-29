@@ -12,10 +12,11 @@ The tracker lists HIV vaccine and antibody trials that started in 2020 or later,
 
 - `index.html`: the page. It needs no build step and no outside libraries.
 - `logo.svg`: the logo of Origena Consulting, shown in the footer.
+- `icon.png`: the icon in the browser tab.
 - `data/trials.json`: the trials.
 - `data/products.json`: the products tested.
 - `CNAME`: the public address, used by GitHub Pages.
-- `data/meta.json`: the update date, the date of the last registry check and the list of changes.
+- `data/meta.json`: the update date, the dates of the last registry check and of the one before it, and the list of changes.
 - `data/map.json`: the country outlines.
 
 ## View it on your computer
