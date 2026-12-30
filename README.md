@@ -15,6 +15,7 @@ The tracker lists HIV vaccine and antibody trials that started in 2020 or later,
 - `icon.png`: the icon in the browser tab.
 - `data/trials.json`: the trials.
 - `data/products.json`: the products tested.
+- `data/timeline.json`: the 12 key efficacy trials of the timeline. Six of them ended before 2020 and are not counted in the tracker.
 - `CNAME`: the public address, used by GitHub Pages.
 - `data/meta.json`: the update date, the dates of the last registry check and of the one before it, and the list of changes.
 - `data/map.json`: the country outlines.
