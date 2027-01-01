@@ -30,7 +30,7 @@ Then open http://localhost:8000.
 
 ## Visitor statistics
 
-The public page counts visits with Umami, without cookies. Searches and filters are not sent. Visitors can refuse in the About section. Copies on another address are not counted.
+The public page counts visits with Umami, without cookies. Downloads of the list are counted too. Searches and filters are not sent. Visitors can refuse in the About section. Copies on another address are not counted.
 
 ## Sources
 
