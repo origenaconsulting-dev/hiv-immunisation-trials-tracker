@@ -235,9 +235,10 @@ $('tl').addEventListener('click',e=>{const b=e.target.closest('button');if(b){co
 $('pq').addEventListener('input',products);$('pt').addEventListener('change',products);
 $('pb').addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p){F={...D0,aim:'',product:p};lim=25;draw();history.replaceState({p},'');save(true);route();$('cnt').scrollIntoView()}});
 // Visitor counting (Umami), on the public address only. After a refusal the Umami script is not loaded at all.
+// The id must not be "umami": browsers would then hide Umami's own functions behind it, and downloads would not be counted.
 // exclude-hash matters: the part of the address after # holds the searches and filters, which must not be sent.
 const UM='umami.disabled',off=()=>{try{return !!localStorage.getItem(UM)}catch{return false}};
-const count=()=>{if(location.hostname!=='app.origenaconsulting.fr'||off()||$('umami'))return;const s=document.createElement('script');s.id='umami';s.src='https://cloud.umami.is/script.js';
+const count=()=>{if(location.hostname!=='app.origenaconsulting.fr'||off()||$('umami-js'))return;const s=document.createElement('script');s.id='umami-js';s.src='https://cloud.umami.is/script.js';
  for(const [k,v] of [['website-id','f6e5215a-ce6f-4e80-b90c-e2157eb66ede'],['domains','app.origenaconsulting.fr'],['exclude-hash','true'],['exclude-search','true']])s.setAttribute('data-'+k,v);document.head.append(s)};
 const choice=()=>{$('umo').textContent=off()?'Count my visits again':'Do not count my visits';$('ums').textContent=off()?'Your visits are not counted in this browser.':''};
 $('umo').addEventListener('click',()=>{try{off()?localStorage.removeItem(UM):localStorage.setItem(UM,'1');choice();count()}catch{$('ums').textContent='Your browser does not allow this choice to be saved.'}});
