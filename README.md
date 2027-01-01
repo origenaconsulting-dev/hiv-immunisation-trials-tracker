@@ -28,6 +28,10 @@ The page loads its data from the `data` folder, so opening `index.html` directly
 
 Then open http://localhost:8000.
 
+## Visitor statistics
+
+The public page counts visits with Umami, without cookies. Searches and filters are not sent. Visitors can refuse in the About section. Copies on another address are not counted.
+
 ## Sources
 
 - ClinicalTrials.gov, WHO International Clinical Trials Registry Platform (ICTRP), EU Clinical Trials Register, EU Clinical Trials Information System (CTIS).
